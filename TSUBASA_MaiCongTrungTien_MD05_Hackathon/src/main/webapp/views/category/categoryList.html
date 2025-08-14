@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Category List</title>
+</head>
+<body>
+<div th:replace="fragment::nav"></div>
+<div class="container">
+    <h1>Category List</h1>
+    <p th:text="${msg}" style="color: red"></p>
+    <form th:action="@{/search}" method="post">
+        <input type="text" name="search" value="Search Name "/>
+        <input type="submit" value="Search"/>
+    </form>
+    <a th:href="@{/addHomeCategory}">Add Category</a>
+    <table class="table">
+        <tr>
+            <th>Category Id</th>
+            <th>Category Name</th>
+            <th>Category Description</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        <tr th:each="category : ${categoryList}">
+            <td th:text="${category.categoryId}"></td>
+            <td th:text="${category.categoryName}"></td>
+            <td th:text="${category.description}"></td>
+            <td th:text="${category.status}"></td>
+            <td>
+                <a th:href="@{/editHome/{id}(id=${category.categoryId})}" style="color: blue">Edit</a>
+                <a th:href="@{/deleteHome/{id}(id=${category.categoryId})}" style="color: red"
+                   onclick="return confirm('ban co muon xoa khong?')">delete</a>
+            </td>
+        </tr>
+    </table>
+    <span th:each="i:${#numbers.sequence(1,totalPage)}">
+            <th:block th:if="${i==currentPage}"><strong th:text="${i}"></strong> </th:block>
+            <th:block th:unless="${i==currentPage}"><a th:href="@{categoryList(page=${i})}"
+                                                       th:text="${i}"></a> </th:block>
+        </span>
+
+
+</div>
+</body>
+</html>

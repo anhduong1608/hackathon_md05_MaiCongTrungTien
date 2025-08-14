@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit home</title>
+</head>
+<body>
+<div th:replace="fragment :: nav"></div>
+<div id="container">
+    <h1>edit Category</h1>
+    <form method="post" th:action="@{/edit}" th:object="${category}">
+        <table>
+            <tr>
+                <td>catagory ID</td>
+                <td><input type="text" th:field="*{categoryId}" readonly/></td>
+            </tr>
+
+            <tr>
+                <td>catagory Name</td>
+                <td><input type="text" th:field="*{categoryName}"/></td>
+                <div th:if="${#fields.hasErrors('categoryName')}" th:errors="*{categoryName}" style="color: red"></div>
+            </tr>
+            <tr>
+                <td>catagory description</td>
+                <td><input type="text" th:field="*{description}"/></td>
+                <div th:if="${#fields.hasErrors('description')}" th:errors="*{description}" style="color: red"></div>
+            </tr>
+            <tr>
+                <td>catagory status</td>
+                <td><input type="text" th:field="*{status}"/></td>
+                <div th:if="${#fields.hasErrors('status')}" th:errors="*{status}" style="color: red"></div>
+            </tr>
+            <tr>
+                <td></td>
+                <td><input type="submit" value="edit"/>
+                    <input type="reset" value="reset"></td>
+
+            </tr>
+        </table>
+    </form>
+
+</div>
+</body>
+</html>
